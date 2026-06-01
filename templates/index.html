@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+
+{% block title %}Главная - Pax Historia 2.0{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <h1>Добро пожаловать в Pax Historia 2.0!</h1>
+    <p>Создайте свою страну, управляйте регионами и реализуйте свои проекты</p>
+    
+    {% if not session.get('user_id') %}
+        <div class="hero-buttons">
+            <a href="{{ url_for('auth.register') }}" class="btn btn-primary">Начать</a>
+            <a href="{{ url_for('auth.login') }}" class="btn btn-secondary">Вход</a>
+        </div>
+    {% else %}
+        <div class="hero-buttons">
+            <a href="{{ url_for('country.list_countries') }}" class="btn btn-primary">Мои Страны</a>
+            <a href="{{ url_for('country.create_country') }}" class="btn btn-secondary">Создать Новую</a>
+        </div>
+    {% endif %}
+</section>
+
+<section class="features">
+    <h2>Возможности</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <h3>🗺️ Управление Странами</h3>
+            <p>Создавайте и управляйте своими странами с различными регионами</p>
+        </div>
+        <div class="feature-card">
+            <h3>📊 Статистика</h3>
+            <p>Отслеживайте население, ВВП, стабильность и другие показатели</p>
+        </div>
+        <div class="feature-card">
+            <h3>🎯 Проекты</h3>
+            <p>Создавайте проекты на любую тему и развивайте их</p>
+        </div>
+    </div>
+</section>
+{% endblock %}

@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+
+{% block title %}Мои Страны{% endblock %}
+
+{% block content %}
+<div class="countries-container">
+    <h1>Мои Страны</h1>
+    
+    {% if countries %}
+        <div class="countries-grid">
+            {% for country in countries %}
+                <div class="country-card">
+                    <h2>{{ country.name }}</h2>
+                    <p>{{ country.description }}</p>
+                    <div class="stats">
+                        <span>👥 Население: {{ country.population }}</span>
+                        <span>💰 ВВП: {{ country.gdp }}</span>
+                        <span>🏛️ Стабильность: {{ country.stability }}%</span>
+                    </div>
+                    <div class="regions">
+                        <strong>Регионы:</strong>
+                        {% for region in country.regions %}
+                            <span class="region-tag">{{ region }}</span>
+                        {% endfor %}
+                    </div>
+                    <a href="{{ url_for('country.view_country', country_id=country._id) }}" class="btn btn-secondary">Просмотреть</a>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <p>Вы еще не создали ни одной страны</p>
+        <a href="{{ url_for('country.create_country') }}" class="btn btn-primary">Создать первую страну</a>
+    {% endif %}
+</div>
+{% endblock %}

@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Создать Страну{% endblock %}
+
+{% block content %}
+<div class="form-container">
+    <h1>Создать Новую Страну</h1>
+    <form method="POST" class="main-form">
+        <label>Название страны:</label>
+        <input type="text" name="name" placeholder="Введите название" required>
+        
+        <label>Описание:</label>
+        <textarea name="description" placeholder="Описание вашей страны"></textarea>
+        
+        <label>Выберите регионы:</label>
+        <div class="regions-list">
+            {% set regions = ['Центральный', 'Западный', 'Восточный', 'Северный', 'Южный', 'Северо-Западный', 'Северо-Восточный', 'Юго-Западный', 'Юго-Восточный'] %}
+            {% for region in regions %}
+                <label class="checkbox-label">
+                    <input type="checkbox" name="regions" value="{{ region }}">
+                    {{ region }}
+                </label>
+            {% endfor %}
+        </div>
+        
+        <button type="submit" class="btn btn-primary">Создать Страну</button>
+    </form>
+</div>
+{% endblock %}

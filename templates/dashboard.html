@@ -1,0 +1,37 @@
+{% extends "base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="dashboard-container">
+    <h1>Добро пожаловать!</h1>
+    
+    {% if country %}
+        <div class="country-info">
+            <h2>{{ country.name }}</h2>
+            <div class="dashboard-grid">
+                <div class="stat-card">
+                    <h3>👥 Население</h3>
+                    <p class="stat-value">{{ country.population }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>💰 ВВП</h3>
+                    <p class="stat-value">{{ country.gdp }}</p>
+                </div>
+                <div class="stat-card">
+                    <h3>🏛️ Стабильность</h3>
+                    <p class="stat-value">{{ country.stability }}%</p>
+                </div>
+                <div class="stat-card">
+                    <h3>🗺️ Регионов</h3>
+                    <p class="stat-value">{{ country.regions|length }}</p>
+                </div>
+            </div>
+        </div>
+    {% else %}
+        <div class="welcome-message">
+            <p>У вас еще нет стран. <a href="{{ url_for('country.create_country') }}">Создайте одну!</a></p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}
